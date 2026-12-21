@@ -65,7 +65,7 @@ export default function StoriesBar({onViewStory} : StoriesBarProps) {
         return (
             <TouchableOpacity style={styles.storyItem} onPress={()=> onViewStory(us)}>
                 <View style={styles.storyRing}>
-                    <Text>A</Text>
+                    <Avatar name={us.user.name} src={us.user.avatar} size={52} /> 
                 </View>
                 <Text style={styles.label} numberOfLines={1}>
                     {us.user.name.split(" ")[0]}
