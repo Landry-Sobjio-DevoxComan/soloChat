@@ -4,6 +4,7 @@ import { UserStory } from '../types';
 import { styles } from '@/assets/styles/StoryViewer.styles';
 import Avatar from './Avatar';
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 
 interface Props {
     userStory: UserStory;
@@ -16,7 +17,7 @@ export default function StoryViewer({userStory, onClose} : Props) {
     const progressAnim = useRef(new Animated.Value(0)).current;
     const animRef = useRef<Animated.CompositeAnimation>(null)
 
-    const story = userStory.Stories[currentIndex]
+    const story = userStory.stories[currentIndex]
 
     const startProgress = ()=>{
 
@@ -73,6 +74,11 @@ export default function StoryViewer({userStory, onClose} : Props) {
             </View>
 
             {/* Media */}
+            {story.mediaType === "video" ? (
+                <></>
+            ) : (
+                <Image source={{ uri: story.mediaUrl }} style={styles.media} contentFit="cover" />
+            )}
 
             {/* Tap zones */}
 

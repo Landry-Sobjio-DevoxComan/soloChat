@@ -6,6 +6,7 @@ import { dummyStoriesData } from '@/assets/assets'
 import {Ionicons} from '@expo/vector-icons'
 import * as ImagePicker from 'expo-image-picker'
 import { Colors } from '../constants/Colors'
+import Avatar from './Avatar'
 
 interface StoriesBarProps {
     onViewStory: (us: UserStory)=> void

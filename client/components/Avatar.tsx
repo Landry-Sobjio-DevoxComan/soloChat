@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native'
 import React from 'react'
+import { Image } from 'expo-image'
 import { styles } from '@/assets/styles/Avatar.styles';
 
 const PALETTE = [ "#4652b0", "#933880", "#3946a4", "#6750A4", "#7965AF"]
@@ -32,7 +33,7 @@ export default function Avatar({name, size= 40, online, src} : AvatarProps) {
       {online !== undefined && (
         <View style={[styles.indicator, {
                             width: indicatorSize,
-                            heigh: indicatorSize,
+                            height: indicatorSize,
                             borderRadius: indicatorSize / 2,
                             backgroundColor: online ? "#22c55e" : "#abadae",
                             bottom: 0,
