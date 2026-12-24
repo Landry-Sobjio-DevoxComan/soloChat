@@ -8,6 +8,7 @@ import { styles } from '@/assets/styles/MessagesScreen.styles'
 import { Ionicons } from '@expo/vector-icons'
 import { Colors } from '../../../constants/Colors'
 import StoriesBar from '../../../components/StoriesBar'
+import StoryViewer from '../../../components/StoryViewer'
 
 export default function MessagesScreen() {
 
@@ -61,6 +62,8 @@ export default function MessagesScreen() {
 
       {/* Stories */}
       <StoriesBar onViewStory={(us)=> setSelectedStory(us)} />
+
+        {selectedStory && <StoryViewer userStory={selectedStory} onClose={()=> setSelectedStory(null) }/>}
         
       {/* Divider */}
 

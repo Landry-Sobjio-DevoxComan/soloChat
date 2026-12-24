@@ -28,21 +28,21 @@ export default function TabLayout() {
       <Tabs.Screen name="index" options={{
         title: "Messages",
         tabBarIcon: ({color, focused})=> (
-          <Ionicons name={focused ? "chatbubble" : "chatbubble-outline"} size={22} color={color ?? Colors.primary} />
+          <Ionicons name={focused ? "chatbubble" : "chatbubble-outline"} size={22} color={typeof color === "string" ? color : Colors.primary} />
         )
       }}/>
 
       <Tabs.Screen name="search" options={{
         title: "Search",
         tabBarIcon: ({color, focused})=> (
-          <Ionicons name={focused ? "search" : "search-outline"} size={22} color={color ?? Colors.primary} />
+          <Ionicons name={focused ? "search" : "search-outline"} size={22} color={typeof color === "string" ? color : Colors.primary} />
         )
       }}/>
 
       <Tabs.Screen name="profile" options={{
         title: "Profile",
         tabBarIcon: ({color, focused})=> (
-          <Ionicons name={focused ? "person" : "person-outline"} size={22} color={color ?? Colors.primary} />
+          <Ionicons name={focused ? "person" : "person-outline"} size={22} color={typeof color === "string" ? color : Colors.primary} />
         )
       }}/>
     </Tabs>
