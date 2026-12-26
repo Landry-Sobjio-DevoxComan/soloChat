@@ -1,10 +1,12 @@
-import { View, Text, Animated, Modal, TouchableOpacity } from 'react-native'
+import { View, Text, Animated, Modal, TouchableOpacity, Image } from 'react-native'
 import React, { useEffect, useRef, useState} from 'react'
 import { UserStory } from '../types';
 import { styles } from '@/assets/styles/StoryViewer.styles';
 import Avatar from './Avatar';
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import {VideoView, useVideoPlayer} from "expo-video";
+
+const STORY_DURATION = 5000;
 
 interface Props {
     userStory: UserStory;
@@ -20,7 +22,15 @@ export default function StoryViewer({userStory, onClose} : Props) {
     const story = userStory.stories[currentIndex]
 
     const startProgress = ()=>{
-
+        progressAnim.setValue(0);
+        animRef.current = Animated.timing(progressAnim, {
+            toValue: 1,
+            duration: STORY_DURATION,
+            useNativeDriver: false,
+        });
+        animRef.current.start(({finished})=> {
+            if(finished) goNext();
+        })
     }
 
     useEffect(()=>{
@@ -29,10 +39,19 @@ export default function StoryViewer({userStory, onClose} : Props) {
     },[currentIndex])
 
     const goNext = ()=>{
-
+        animRef.current?.stop();
+        if (currentIndex < userStory.stories.length - 1) {
+            setCurrentIndex((i)=> i+1);
+        } else {
+            onClose();
+        }
     }
     
     const goPrev = ()=>{
+        animRef.current?.stop();
+        if (currentIndex > 0) {
+            setCurrentIndex((i)=> i-1);
+        }
 
     }
 
@@ -75,15 +94,25 @@ export default function StoryViewer({userStory, onClose} : Props) {
 
             {/* Media */}
             {story.mediaType === "video" ? (
-                <></>
+                <StoryVideoPlayer uri={story.mediaUrl} style={styles.media} />
             ) : (
                 <Image source={{ uri: story.mediaUrl }} style={styles.media} contentFit="cover" />
             )}
 
             {/* Tap zones */}
-
+            <View>
+                <TouchableOpacity style={styles.tapHalf} onPress={goPrev}/>
+                <TouchableOpacity style={styles.tapHalf} onPress={goNext}/>
+            </View>
         </View>
 
     </Modal>
   )
+}
+function StoryVideoPlayer({uri, style}: {uri: string, style: any}) {
+    const player = useVideoPlayer({uri}, (p)=> {
+        p.loop = false;
+        p.play();
+    })
+    return <VideoView player={player} style={style}/>
 }

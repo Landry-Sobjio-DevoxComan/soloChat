@@ -1,4 +1,4 @@
-import { View, Text, TextInput, TouchableOpacity } from 'react-native'
+import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, FlatList } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'expo-router'
 import { Conversation, UserStory } from '../../../types'
@@ -9,6 +9,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { Colors } from '../../../constants/Colors'
 import StoriesBar from '../../../components/StoriesBar'
 import StoryViewer from '../../../components/StoryViewer'
+import ConvoItem from '../../../components/ConvoItem'
 
 export default function MessagesScreen() {
 
@@ -30,6 +31,19 @@ export default function MessagesScreen() {
   useEffect(()=>{
     fetchConversations()
   },[])
+
+  const lowerSearch = search.trim().toLowerCase()
+  const filtered = lowerSearch
+    ? conversations.filter((conversation) => {
+        const name = conversation.participant?.name.toLowerCase() ?? ""
+        const handle = conversation.participant?.handle.toLowerCase() ?? ""
+        return name.includes(lowerSearch) || handle.includes(lowerSearch)
+      })
+    : conversations;
+
+  const openConvo = (c: Conversation)=> {
+    router.push(`/chat/${c._id}`)
+  }
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
@@ -66,8 +80,25 @@ export default function MessagesScreen() {
         {selectedStory && <StoryViewer userStory={selectedStory} onClose={()=> setSelectedStory(null) }/>}
         
       {/* Divider */}
+        <View style={styles.divider} />
 
       {/* Conversation List */}
+      {loading? (
+        <ActivityIndicator style={{marginTop: 40}} color={Colors.primary} />
+      ) : (
+        <FlatList 
+        data={filtered}
+        keyExtractor={(c)=>c._id}
+        contentContainerStyle={styles.listContent}
+        renderItem={({item})=> <ConvoItem convo={item} selected={false} onPress={()=> openConvo(item) }/>}
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <Ionicons name="chatbubbles-outline" size={44} color={Colors.outlineVariant} />
+            <Text style={styles.emptyTitle}> No Conversation yet</Text>
+            <Text style={styles.emptySubtitle} > Go to Search to start chatting </Text>
+          </View>
+        } />
+      )}
 
     </SafeAreaView>
   )
